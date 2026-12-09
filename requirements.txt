@@ -13,3 +13,6 @@ langchain-huggingface
 fastapi 
 uvicorn
 ddgs
+chromadb
+mcp
+fastmcp

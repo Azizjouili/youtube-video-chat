@@ -63,4 +63,9 @@ def main(transcript_path):
     print(result)
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    import sys
+    from pathlib import Path
+
+    default = Path(__file__).resolve().parents[1] / "data" / "transcript_6C-xmYnZ_Rc.json"
+    path = sys.argv[1] if len(sys.argv) > 1 else str(default)
+    main(path)

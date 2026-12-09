@@ -1,0 +1,15 @@
+python-dotenv
+youtube-transcript-api
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langgraph
+sentence-transformers
+pydantic
+langgraph-checkpoint-sqlite
+ragas
+langchain-huggingface
+fastapi 
+uvicorn
+ddgs

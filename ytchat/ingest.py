@@ -11,12 +11,29 @@ def video_id_from_url(url: str) -> str:
         return url
     raise ValueError(f"Couldn't find a video id in: {url}")
 
-def get_transcript(video_id, languages=("en",)):
-    try:
-        return YouTubeTranscriptApi().fetch(video_id, languages=list(languages)).to_raw_data()
-    except AttributeError:
-        return YouTubeTranscriptApi.get_transcript(video_id, languages=list(languages))
-    
+def _pick_original(transcript_list):
+    """Choose the ORIGINAL-language track: prefer the auto-generated one (speech
+    recognition of the actual audio), falling back to any manually-created track.
+    This avoids translated caption tracks (e.g. English subs on a French video)."""
+    generated, manual = [], []
+    for t in transcript_list:
+        (generated if t.is_generated else manual).append(t)
+    if generated:
+        return generated[0]      # ASR in the spoken language = the original
+    if manual:
+        return manual[0]
+    raise RuntimeError("No transcript available for this video.")
+
+def get_transcript(video_id):
+    """Fetch the transcript in the video's original language.
+    Supports both the modern (v1.0+) instance API and the legacy classmethod API."""
+    if hasattr(YouTubeTranscriptApi, "get_transcript"):
+        tlist = YouTubeTranscriptApi.list_transcripts(video_id)   # legacy API
+        return _pick_original(tlist).fetch()
+    else:
+        tlist = YouTubeTranscriptApi().list(video_id)             # modern API
+        return _pick_original(tlist).fetch().to_raw_data()
+
 def _normalize(text: str) -> str:
     """Flatten ALL whitespace: non-breaking spaces, zero-width spaces, newlines, runs of spaces."""
     text = text.replace("\xa0", " ").replace("\u200b", "")   # nbsp, zero-width space

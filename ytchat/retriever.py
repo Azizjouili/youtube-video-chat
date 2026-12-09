@@ -10,7 +10,7 @@ import sys
 from .config import DATA_DIR, EMBEDDING_MODEL
 from .chunk import chunk_transcript
 
-RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANKER_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 CHROMA_DIR = DATA_DIR / "chroma"
 
 
